@@ -36,7 +36,8 @@ def is_online():
 
 def get_speed():
     try:
-        st = speedtest.Speedtest()
+        st = speedtest.Speedtest(secure=True)
+        st.get_best_server()
         download = st.download() / 1_000_000 #Mbps
         upload = st.upload() / 1_000_000
         return {
